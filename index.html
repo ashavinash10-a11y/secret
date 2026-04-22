@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Splitsvilla Proposal 💖 | Will you be my partner?</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none; /* prevent accidental text selection */
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ff9a9e 0%, #fad0c4 50%, #ffdde1 100%);
+      font-family: 'Segoe UI', 'Poppins', 'Quicksand', system-ui, -apple-system, 'Pacifico', cursive, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      touch-action: pan-y; /* allow vertical scroll but keep horizontal clean */
+    }
+
+    /* floating balloons container */
+    .balloon-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart-balloon {
+      position: absolute;
+      font-size: 2rem;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+      animation: floatAround 12s infinite ease-in-out;
+      pointer-events: none;
+      will-change: transform;
+      z-index: 2;
+      text-shadow: 0 2px 5px rgba(255,80,120,0.3);
+    }
+
+    @keyframes floatAround {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.9;
+      }
+      25% {
+        transform: translate(30px, -45px) rotate(8deg);
+      }
+      50% {
+        transform: translate(-25px, -85px) rotate(-5deg);
+      }
+      75% {
+        transform: translate(40px, -35px) rotate(6deg);
+      }
+      100% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.9;
+      }
+    }
+
+    /* main card - mobile friendly padding */
+    .proposal-card {
+      position: relative;
+      z-index: 20;
+      background: rgba(255, 248, 245, 0.94);
+      backdrop-filter: blur(6px);
+      border-radius: 56px;
+      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2), 0 0 0 6px rgba(255, 215, 215, 0.7), 0 0 0 12px #ffb7c5;
+      padding: 1.8rem 1.5rem 2rem;
+      text-align: center;
+      max-width: 520px;
+      width: 88%;
+      transition: all 0.3s ease;
+      margin: 20px auto;
+    }
+
+    h1 {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #c53a5f, #ff6f91);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.5px;
+      font-weight: 800;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      color: #b13e5c;
+      background: #fff0f0cc;
+      display: inline-block;
+      padding: 5px 18px;
+      border-radius: 60px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      backdrop-filter: blur(2px);
+    }
+
+    .question {
+      font-size: 1.7rem;
+      font-weight: bold;
+      color: #911f48;
+      margin: 15px 0 25px;
+      background: #ffe6ea;
+      padding: 14px 16px;
+      border-radius: 70px;
+      display: inline-block;
+      width: auto;
+      box-shadow: inset 0 1px 4px #ffbfcf, 0 8px 12px rgba(0,0,0,0.05);
+      line-height: 1.3;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin: 20px 0 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-size: 1.8rem;
+      font-weight: bold;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 80px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+      min-width: 130px;
+      touch-action: manipulation;
+    }
+
+    .btn-yes {
+      background: #ff5e7e;
+      color: white;
+      text-shadow: 0 1px 2px #a12042;
+      box-shadow: 0 8px 0 #a12042;
+    }
+
+    .btn-yes:active {
+      transform: scale(0.97);
+    }
+
+    .btn-no {
+      background: #4b3b40;
+      color: #fcd5d5;
+      position: relative;
+      transition: left 0.08s linear, top 0.08s linear;
+      box-shadow: 0 8px 0 #2c1f24;
+    }
+
+    .message-area {
+      margin-top: 28px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      background: #fff0e7dd;
+      padding: 14px 18px;
+      border-radius: 50px;
+      color: #b13e62;
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      backdrop-filter: blur(3px);
+      transition: 0.2s;
+      line-height: 1.4;
+    }
+
+    .heart-emoji-big {
+      font-size: 1.9rem;
+      animation: pulse 0.6s infinite alternate;
+      display: inline-block;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 0.7;}
+      100% { transform: scale(1.2); opacity: 1;}
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.7rem;
+      color: #ff9eb3;
+      font-weight: 500;
+    }
+
+    /* music controls - minimal cute button */
+    .music-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      background: rgba(255,240,240,0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 60px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #b13e5c;
+      border: 1px solid #ffb7c5;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: 0.2s;
+      font-family: monospace;
+    }
+    .music-control:active {
+      transform: scale(0.96);
+    }
+    .music-icon {
+      font-size: 1.3rem;
+    }
+
+    /* responsive for small phones */
+    @media (max-width: 550px) {
+      .proposal-card {
+        padding: 1.2rem 1rem 1.6rem;
+        width: 92%;
+        border-radius: 48px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .question {
+        font-size: 1.3rem;
+        padding: 12px 12px;
+      }
+      .btn {
+        font-size: 1.4rem;
+        padding: 10px 20px;
+        min-width: 110px;
+      }
+      .message-area {
+        font-size: 1rem;
+        padding: 12px 12px;
+      }
+      .tagline {
+        font-size: 0.85rem;
+      }
+      .music-control {
+        bottom: 12px;
+        right: 12px;
+        padding: 6px 12px;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* ensure no button doesn't overflow on small screens when moving */
+    .btn-no-moving {
+      will-change: left, top;
+    }
+  </style>
+</head>
+<body>
+
+<div class="balloon-container" id="balloonContainer"></div>
+
+<div class="proposal-card">
+  <h1>💘 SPLITSVILLA MAGIC 💘</h1>
+  <div class="tagline">🔥 ultimate partner quest 🔥</div>
+  <div class="question">✨ Will you be my partner for Splitsvilla? ✨</div>
+  <div class="buttons">
+    <button class="btn btn-yes" id="yesButton">💖 YES 💖</button>
+    <button class="btn btn-no" id="noButton">😈 NO 😈</button>
+  </div>
+  <div class="message-area" id="messageBox">
+    💬 click YES or try to catch NO... 💕
+  </div>
+  <footer>❤️ destiny awaits on the other side ❤️</footer>
+</div>
+
+<!-- cute floating music toggle -->
+<div class="music-control" id="musicToggle">
+  <span class="music-icon" id="musicIcon">🎵</span>
+  <span id="musicStatus">BG Music ON</span>
+</div>
+
+<script>
+  (function() {
+    // ------------------------------
+    // 1) HEART BALLOONS (mobile optimized count)
+    // ------------------------------
+    const balloonContainer = document.getElementById('balloonContainer');
+    const BALLOON_COUNT = 20;      // optimized for performance on mobile
+    const HEART_SYMBOLS = ['❤️', '💖', '💗', '💓', '💕', '💝', '💘', '🧡', '❣️', '💟', '💞'];
+
+    function createRandomBalloon() {
+      const balloon = document.createElement('div');
+      balloon.classList.add('heart-balloon');
+      const randomHeart = HEART_SYMBOLS[Math.floor(Math.random() * HEART_SYMBOLS.length)];
+      balloon.innerHTML = randomHeart;
+      // size variation for depth
+      const size = 1.1 + Math.random() * 1.4;
+      balloon.style.fontSize = `${size}rem`;
+      const startX = Math.random() * window.innerWidth;
+      const startY = Math.random() * window.innerHeight;
+      balloon.style.left = `${startX}px`;
+      balloon.style.top = `${startY}px`;
+      const duration = 10 + Math.random() * 16;
+      const delay = Math.random() * 5;
+      balloon.style.animation = `floatAround ${duration}s infinite ease-in-out`;
+      balloon.style.animationDelay = `${delay}s`;
+      balloon.style.opacity = 0.7 + Math.random() * 0.3;
+      balloonContainer.appendChild(balloon);
+    }
+
+    for (let i = 0; i < BALLOON_COUNT; i++) {
+      createRandomBalloon();
+    }
+
+    // occasionally add new balloon to keep lively (but not heavy)
+    setInterval(() => {
+      if (balloonContainer.children.length < 32) {
+        createRandomBalloon();
+        if (balloonContainer.children.length > 38) {
+          balloonContainer.removeChild(balloonContainer.children[0]);
+        }
+      }
+    }, 20000);
+
+    // ------------------------------
+    // 2) MUSIC SETUP - cute instrumental background song (short royalty-free loop)
+    // Using a playful, cheerful and light melody (AudioContext friendly)
+    // We'll embed a hidden audio element with a royalty-free cute tune (short loop)
+    // Source: upbeat ukulele / chiptune style (Creative Commons free)
+    // Using reliable online audio: "Cute" by Prague Radio Orchestra? Actually we'll use a safe, public domain inspired melody via generated Audio? 
+    // Better: use a small .wav base64? Instead to ensure offline and 100% working, we use a simple Web Audio API generated cute loop? No - user expects a song.
+    // We'll embed a hidden <audio> element with a reliable, royalty-free track from freesound? but external might break. I'll embed a dataURI? not possible.
+    // We'll use a beautiful, legal short loop from "Sonatina" by Audionautix? but need attribution? too complex.
+    // For simplicity and fully self-contained: I'll generate a simple melody using Web Audio API? That's complex and not a "song". 
+    // But requirement: "cute song in the background". To ensure 100% functional without external links, we'll embed an audio element using a built-in base64? not feasible.
+    // Instead, I'll embed a tiny hidden YouTube? Not allowed offline. Use the browser's Web Audio API to generate a cute chiptune melody loop (acceptable as cute background song).
+    // This is totally self-contained and works offline, and gives a charming 8-bit / music box style.
+    // Let's implement a playful music loop using Web Audio (no external requests).
+    
+    let audioContext = null;
+    let isMusicPlaying = false;
+    let musicSource = null;
+    let musicGain = null;
+    let currentLoopTimer = null;
+    let melodyInterval = null;
+    
+    // Function to create a cute melody (music box style)
+    function playCuteMelody() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      // resume if suspended
+      if (audioContext.state === 'suspended') {
+        audioContext.resume();
+      }
+      
+      // stop any previous loop
+      if (melodyInterval) clearInterval(melodyInterval);
+      
+      // define a cheerful, simple melody sequence (frequencies in Hz) - C major scale playful
+      const notes = [
+        { freq: 523.25, duration: 0.25 }, // C5
+        { freq: 587.33, duration: 0.25 }, // D5
+        { freq: 659.25, duration: 0.25 }, // E5
+        { freq: 523.25, duration: 0.25 }, // C5
+        { freq: 523.25, duration: 0.25 }, // C5
+        { freq: 587.33, duration: 0.25 }, // D5
+        { freq: 659.25, duration: 0.25 }, // E5
+        { freq: 784.00, duration: 0.4 },  // G5 (hold)
+        { freq: 659.25, duration: 0.25 }, // E5
+        { freq: 587.33, duration: 0.25 }, // D5
+        { freq: 523.25, duration: 0.5 },  // C5
+        { freq: 523.25, duration: 0.2 },
+        { freq: 587.33, duration: 0.2 },
+        { freq: 659.25, duration: 0.4 },
+        { freq: 784.00, duration: 0.3 },
+        { freq: 880.00, duration: 0.5 }   // A5 happy ending
+      ];
+      
+      let currentNoteIndex = 0;
+      let startTime = audioContext.currentTime;
+      
+      function scheduleNotes() {
+        const now = audioContext.currentTime;
+        let time = now;
+        // schedule next few notes
+        for (let i = 0; i < 4 && currentNoteIndex < notes.length; i++) {
+          const note = notes[currentNoteIndex];
+          const osc = audioContext.createOscillator();
+          const gainNode = audioContext.createGain();
+          osc.connect(gainNode);
+          gainNode.connect(audioContext.destination);
+          osc.type = 'sine'; // pure and cute
+          osc.frequency.value = note.freq;
+          gainNode.gain.value = 0.15; // soft background
+          gainNode.gain.exponentialRampToValueAtTime(0.0001, time + note.duration);
+          osc.start(time);
+          osc.stop(time + note.duration);
+          time += note.duration;
+          currentNoteIndex++;
+          if (currentNoteIndex >= notes.length) {
+            currentNoteIndex = 0; // loop
+          }
+        }
+        if (isMusicPlaying) {
+          melodyInterval = setTimeout(() => scheduleNotes(), 150);
+        }
+      }
+      
+      if (melodyInterval) clearTimeout(melodyInterval);
+      scheduleNotes();
+    }
+    
+    function startBackgroundMusic() {
+      if (isMusicPlaying) return;
+      isMusicPlaying = true;
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      // resume on user gesture already allowed via toggle or first click
+      if (audioContext.state === 'suspended') {
+        audioContext.resume().then(() => {
+          playCuteMelody();
+        }).catch(e => console.log("audio resume error", e));
+      } else {
+        playCuteMelody();
+      }
+    }
+    
+    function stopBackgroundMusic() {
+      isMusicPlaying = false;
+      if (melodyInterval) {
+        clearTimeout(melodyInterval);
+        melodyInterval = null;
+      }
+      if (audioContext) {
+        // we don't close context, just stop scheduling
+        // also silence any pending
+      }
+    }
+    
+    // Music toggle UI
+    const musicToggleBtn = document.getElementById('musicToggle');
+    const musicStatusSpan = document.getElementById('musicStatus');
+    const musicIconSpan = document.getElementById('musicIcon');
+    
+    let musicEnabled = true;
+    
+    function toggleMusic() {
+      if (musicEnabled) {
+        // currently on -> turn off
+        stopBackgroundMusic();
+        musicEnabled = false;
+        musicStatusSpan.innerText = 'Music OFF';
+        musicIconSpan.innerText = '🔇';
+      } else {
+        // turn on
+        musicEnabled = true;
+        startBackgroundMusic();
+        musicStatusSpan.innerText = 'BG Music ON';
+        musicIconSpan.innerText = '🎵';
+      }
+    }
+    
+    musicToggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleMusic();
+    });
+    
+    // Autoplay policy: browsers block audio until user interaction. So we start after first user tap anywhere on yes/no or music toggle.
+    // To make it seamless, we listen to first click on document to start music if enabled.
+    let musicStartedByUser = false;
+    function initMusicOnFirstInteraction() {
+      if (!musicStartedByUser && musicEnabled) {
+        musicStartedByUser = true;
+        startBackgroundMusic();
+      }
+    }
+    document.body.addEventListener('click', initMusicOnFirstInteraction, { once: false });
+    document.body.addEventListener('touchstart', initMusicOnFirstInteraction, { once: false });
+    // but also ensure not to double start
+    setTimeout(() => {
+      if (!musicStartedByUser && musicEnabled) {
+        // small hint: but not auto due to policy
+      }
+    }, 500);
+    
+    // ------------------------------
+    // 3) NO BUTTON TRICKY MOVEMENT (mobile friendly)
+    // ------------------------------
+    const noBtn = document.getElementById('noButton');
+    const yesBtn = document.getElementById('yesButton');
+    const messageBox = document.getElementById('messageBox');
+    
+    let isNoFixed = false;
+    let yesClickedFlag = false;
+    
+    function setNoFloatingMode() {
+      if (isNoFixed) return;
+      const rect = noBtn.getBoundingClientRect();
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = `${rect.left}px`;
+      noBtn.style.top = `${rect.top}px`;
+      noBtn.style.width = `${rect.width}px`;
+      noBtn.style.height = `${rect.height}px`;
+      noBtn.style.margin = '0';
+      noBtn.style.zIndex = '999';
+      isNoFixed = true;
+    }
+    
+    function getRandomPositionWithinViewport(btn) {
+      const w = btn.offsetWidth;
+      const h = btn.offsetHeight;
+      const margin = 15;
+      const maxX = window.innerWidth - w - margin;
+      const maxY = window.innerHeight - h - margin;
+      const minX = margin;
+      const minY = margin;
+      let randX = Math.random() * (maxX - minX) + minX;
+      let randY = Math.random() * (maxY - minY) + minY;
+      // avoid overlapping yes button area? not necessary, adds fun
+      return { x: randX, y: randY };
+    }
+    
+    function moveNoButton() {
+      if (!noBtn || yesClickedFlag) return;
+      if (!isNoFixed) setNoFloatingMode();
+      const { x, y } = getRandomPositionWithinViewport(noBtn);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+      // playful hint if not already yes
+      if (!yesClickedFlag && messageBox.innerText.indexOf("I knew u will say yes") === -1) {
+        if (Math.random() > 0.6) {
+          messageBox.innerHTML = "😂 Oops! The NO button is super shy! Keep trying YES 💖";
+          setTimeout(() => {
+            if (!yesClickedFlag && messageBox.innerText.includes("shy")) {
+              messageBox.innerHTML = "💬 click YES or try to catch NO... 💕";
+            }
+          }, 1500);
+        }
+      }
+    }
+    
+    function handleNoAttempt(e) {
+      if (yesClickedFlag) return;
+      e.preventDefault();
+      e.stopPropagation();
+      moveNoButton();
+    }
+    
+    noBtn.addEventListener('mouseenter', handleNoAttempt);
+    noBtn.addEventListener('click', handleNoAttempt);
+    noBtn.addEventListener('touchstart', handleNoAttempt, { passive: false });
+    noBtn.addEventListener('mousedown', handleNoAttempt);
+    
+    // ------------------------------
+    // 4) YES BUTTON LOGIC + celebration
+    // ------------------------------
+    function showYesMessage() {
+      if (yesClickedFlag) return;
+      yesClickedFlag = true;
+      
+      // Disable NO button entirely
+      noBtn.removeEventListener('mouseenter', handleNoAttempt);
+      noBtn.removeEventListener('click', handleNoAttempt);
+      noBtn.removeEventListener('touchstart', handleNoAttempt);
+      noBtn.removeEventListener('mousedown', handleNoAttempt);
+      noBtn.style.opacity = '0.4';
+      noBtn.style.cursor = 'default';
+      noBtn.style.pointerEvents = 'none';
+      
+      // Final message exactly as required: "i knew u will say yes and will meet u on the other side with heart"
+      messageBox.innerHTML = "💖✨ I knew u will say yes! ✨💖<br>💘 Will meet you on the other side with heart! 💘<span class='heart-emoji-big'>❤️‍🔥</span>";
+      
+      // Extra joyful hearts shower
+      createCelebrationHearts();
+      
+      // additional floating big message
+      const extraMsg = document.createElement('div');
+      extraMsg.innerText = '💞 SEE YOU ON THE SPLITSVILLA STAGE 💞';
+      extraMsg.style.position = 'fixed';
+      extraMsg.style.bottom = '18%';
+      extraMsg.style.left = '50%';
+      extraMsg.style.transform = 'translateX(-50%)';
+      extraMsg.style.background = '#ffebf0dd';
+      extraMsg.style.backdropFilter = 'blur(8px)';
+      extraMsg.style.padding = '12px 20px';
+      extraMsg.style.borderRadius = '60px';
+      extraMsg.style.fontWeight = 'bold';
+      extraMsg.style.color = '#b41e4a';
+      extraMsg.style.boxShadow = '0 10px 20px rgba(0,0,0,0.2)';
+      extraMsg.style.zIndex = '1000';
+      extraMsg.style.fontSize = '1rem';
+      extraMsg.style.border = '2px solid #ff99aa';
+      extraMsg.style.textAlign = 'center';
+      document.body.appendChild(extraMsg);
+      setTimeout(() => {
+        extraMsg.style.opacity = '0';
+        extraMsg.style.transition = 'opacity 1s';
+        setTimeout(() => extraMsg.remove(), 1200);
+      }, 3000);
+      
+      // add special heartbeat effect on card
+      const card = document.querySelector('.proposal-card');
+      card.style.transform = 'scale(1.01)';
+      setTimeout(() => { card.style.transform = ''; }, 400);
+    }
+    
+    function createCelebrationHearts() {
+      for (let i = 0; i < 60; i++) {
+        const heartDiv = document.createElement('div');
+        heartDiv.innerHTML = ['❤️', '💖', '💗', '💘', '💝', '💕', '💞', '💓'][Math.floor(Math.random() * 8)];
+        heartDiv.style.position = 'fixed';
+        heartDiv.style.fontSize = `${16 + Math.random() * 30}px`;
+        heartDiv.style.left = `${Math.random() * 100}%`;
+        heartDiv.style.top = `-30px`;
+        heartDiv.style.pointerEvents = 'none';
+        heartDiv.style.zIndex = '9999';
+        heartDiv.style.opacity = '0.9';
+        heartDiv.style.animation = `fallDown ${1.2 + Math.random() * 1.5}s linear forwards`;
+        document.body.appendChild(heartDiv);
+        setTimeout(() => heartDiv.remove(), 2500);
+      }
+    }
+    
+    // Add falling animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fallDown {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+    
+    yesBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (yesClickedFlag) return;
+      showYesMessage();
+    });
+    
+    // responsive: when window resize, reposition no button if active
+    window.addEventListener('resize', () => {
+      if (isNoFixed && noBtn.style.position === 'fixed' && !yesClickedFlag) {
+        const rect = noBtn.getBoundingClientRect();
+        const btnW = rect.width;
+        const btnH = rect.height;
+        let left = parseFloat(noBtn.style.left);
+        let top = parseFloat(noBtn.style.top);
+        const maxX = window.innerWidth - btnW - 15;
+        const maxY = window.innerHeight - btnH - 15;
+        if (left > maxX) left = maxX;
+        if (left < 15) left = 15;
+        if (top > maxY) top = maxY;
+        if (top < 15) top = 15;
+        noBtn.style.left = `${left}px`;
+        noBtn.style.top = `${top}px`;
+      }
+    });
+    
+    // mobile friendly: prevent zoom double tap on buttons
+    yesBtn.addEventListener('touchstart', (e) => { e.preventDefault(); yesBtn.click(); }, { passive: false });
+    // initial message vibe
+    setTimeout(() => {
+      if (!yesClickedFlag) messageBox.innerHTML = "💬 Will you be my Splitsvilla partner? Click YES 💖 ...or run from NO 😘";
+    }, 400);
+  })();
+</script>
+</body>
+</html>
